@@ -5,25 +5,20 @@ const initialState = {
   user: null,
   token: localStorage.getItem("token") || null,
   status: "idle",
-  error: null,
 };
 
 export const loginUser = createAsyncThunk(
   "auth/login",
-  async ({ email, password }, { rejectWithValue }) => {
-    try {
-      const { data } = await axios.post(
-        "http://localhost:5000/api/v1/auth/login",
-        { email, password }
-      );
+  async ({ email, password }) => {
+    const { data } = await axios.post(
+      "http://localhost:5000/api/v1/auth/login",
+      { email, password }
+    );
 
-      // Save token in local storage
-      localStorage.setItem("token", data.token);
+    // Save token in local storage
+    localStorage.setItem("token", data.token);
 
-      return data; // contains user + token
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message || "Login failed");
-    }
+    return data;
   }
 );
 
@@ -40,17 +35,15 @@ export const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(loginUser.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.status = "pending";
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.status = "succeeded";
         state.user = action.payload.user;
         state.token = action.payload.token;
       })
-      .addCase(loginUser.rejected, (state, action) => {
+      .addCase(loginUser.rejected, (state) => {
         state.status = "failed";
-        state.error = action.payload;
       });
   },
 });

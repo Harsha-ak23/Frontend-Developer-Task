@@ -10,12 +10,13 @@ import {
 import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import UserProfile from "../pages/UserProfile";
+import { useDispatch, useSelector } from "react-redux";
+import EditUserModal from "../pages/EditUser";
+import { logoutUser } from "../slices/userSlice";
 
 const navigation = [
   { name: "Dashboard", href: "#", current: true },
-  { name: "Team", href: "#", current: false },
-  { name: "Projects", href: "#", current: false },
-  { name: "Calendar", href: "#", current: false },
+  { name: "Create Post", href: "#", current: false },
 ];
 
 function classNames(...classes) {
@@ -24,6 +25,12 @@ function classNames(...classes) {
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const dispatch = useDispatch();
+  const user = useSelector((state) => state.auth);
+  const handleLogout = () => {
+    dispatch(logoutUser());
+  };
 
   return (
     <Disclosure as="nav" className="relative bg-gray-800">
@@ -46,11 +53,9 @@ const Navbar = () => {
           </div>
           <div className="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <div className="flex shrink-0 items-center">
-              <img
-                alt="Your Company"
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
-                className="h-8 w-auto"
-              />
+              <h2 className="text-center font-bold text-2xl text-blue-400">
+                Memories
+              </h2>
             </div>
             <div className="hidden sm:ml-6 sm:block">
               <div className="flex space-x-4">
@@ -89,7 +94,7 @@ const Navbar = () => {
                 <span className="sr-only">Open user menu</span>
                 <img
                   alt=""
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                  src={user.profileImg}
                   className="size-8 rounded-full bg-gray-800 outline -outline-offset-1 outline-white/10"
                 />
               </MenuButton>
@@ -107,20 +112,20 @@ const Navbar = () => {
                   </button>
                 </MenuItem>
                 <MenuItem>
-                  <a
-                    href="#"
+                  <button
+                    onClick={() => setIsEditOpen(true)}
                     className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:outline-hidden"
                   >
-                    Settings
-                  </a>
+                    Edit User
+                  </button>
                 </MenuItem>
                 <MenuItem>
-                  <a
-                    href="#"
+                  <button
+                    onClick={handleLogout}
                     className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:outline-hidden"
                   >
-                    Sign out
-                  </a>
+                    Log out
+                  </button>
                 </MenuItem>
               </MenuItems>
             </Menu>
@@ -149,6 +154,7 @@ const Navbar = () => {
         </div>
       </DisclosurePanel>
       <UserProfile isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <EditUserModal isOpen={isEditOpen} onClose={() => setIsEditOpen(false)} />
     </Disclosure>
   );
 };

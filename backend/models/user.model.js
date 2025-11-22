@@ -20,6 +20,11 @@ const userSchema = new mongoose.Schema(
       default: "user",
       enum: ["user", "admin"],
     },
+    profileImg: {
+      type: String,
+      default:
+        "https://imgs.search.brave.com/OLipHLgA-10j8HzuLdO95KRd9ONXVEHttOCsEL7JC4w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTIv/NzU1Lzk4MS9zbWFs/bC9hLW1hbi1wcm9m/aWxlLWF2YXRhci1p/Y29uLXdpdGgtYS13/aGl0ZS1iYWNrZ3Jv/dW5kLWZyZWUtdmVj/dG9yLmpwZw",
+    },
     phone: {
       type: String,
       required: true,

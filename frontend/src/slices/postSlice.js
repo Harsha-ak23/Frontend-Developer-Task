@@ -3,43 +3,63 @@ import axios from "axios";
 
 const initialState = { posts: [], status: "idle" };
 
-// ------------------ CREATE POST ------------------
+//  CREATE POST
 export const createPost = createAsyncThunk(
   "posts/create",
   async (postDetails) => {
+    const token = localStorage.getItem("token");
     const { data } = await axios.post(
       "http://localhost:5000/api/v1/post/create",
-      postDetails
+      postDetails,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     );
     return data.newPost;
   }
 );
 
-// ------------------ GET ALL POSTS ------------------
+//  GET ALL POSTS
 export const getAllPost = createAsyncThunk("post/get", async () => {
-  const { data } = await axios.get("http://localhost:5000/api/v1/post/getAll");
+  const token = localStorage.getItem("token");
+  const { data } = await axios.get("http://localhost:5000/api/v1/post/getAll", {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
   return data.posts;
 });
 
-// ------------------ UPDATE POST ------------------
+//  UPDATE POST
 export const updatePost = createAsyncThunk(
   "post/update",
   async ({ id, updatedPost }) => {
+    const token = localStorage.getItem("token");
     const { data } = await axios.put(
       `http://localhost:5000/api/v1/post/update/${id}`,
-      updatedPost
+      updatedPost,
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      }
     );
     return data.updatedPost; // ensure backend returns updatedPost
   }
 );
 
-// ------------------ DELETE POST ------------------
+// DELETE POST
 export const deletePost = createAsyncThunk("post/delete", async ({ id }) => {
-  await axios.delete(`http://localhost:5000/api/v1/post/delete/${id}`);
+  const token = localStorage.getItem("token");
+  await axios.delete(`http://localhost:5000/api/v1/post/delete/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
   return id; // return deleted id
 });
 
-// ------------------ SLICE ------------------
+//  SLICE
 export const postSlice = createSlice({
   name: "post",
   initialState,

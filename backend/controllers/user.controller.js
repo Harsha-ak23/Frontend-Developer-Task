@@ -7,7 +7,7 @@ export const getUserController = async (req, res) => {
     const userId = req.user.id;
     if (!userId) {
       return res
-        .status(400)
+        .status(404)
         .json({ success: false, message: "User Id not found" });
     }
     const userDetails = await User.findById(userId).select({ password: 0 });

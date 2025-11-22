@@ -16,7 +16,14 @@ function App() {
             </RedirectIfLoggedIn>
           }
         />
-        <Route path="/profile" element={<UserProfile />} />
+        <Route
+          path="/profile"
+          element={
+            <RedirectIfLoggedIn>
+              <UserProfile />
+            </RedirectIfLoggedIn>
+          }
+        />
       </Routes>
     </>
   );
